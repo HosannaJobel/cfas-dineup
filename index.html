@@ -497,7 +497,7 @@ function drawChart(){const s=$('dChart'),W=s.clientWidth,H=s.clientHeight;if(!W|
  const x=i=>L+(n===1?iw/2:i*iw/(n-1)),y=v=>T+ih-(v-lo)/(hi-lo)*ih;
  let g='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".12"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>';
  tk.forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-10}" y="${y(v)+4}" text-anchor="end" ${MF} fill="var(--t3)">${f1(v)}</text>`});
- const step=Math.ceil(n/(W<520?4:W<800?6:12));
+ const step=n<2?1:Math.max(1,Math.ceil(76/(iw/(n-1))));
  series.forEach((d,i)=>{if((i%step===0&&n-1-i>=step*0.75)||i===n-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===n-1&&n>1?'end':i===0&&n>1?'start':'middle'}" ${MF} fill="var(--t3)">${d.l}</text>`});
  g+=`<line x1="${L}" x2="${W-R}" y1="${y(sAvg)}" y2="${y(sAvg)}" stroke="var(--t3)" stroke-dasharray="4 4"/>`;
  const pts=series.map((d,i)=>[x(i),y(d.v)]);const path=smooth(pts);
